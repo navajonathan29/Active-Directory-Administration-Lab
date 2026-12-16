@@ -30,13 +30,13 @@ The server is connected to the lab network and uses the pfSense LAN gateway at `
 7. Complete installation, set the local Administrator password, and sign in.
 
 <!-- Screenshot: VirtualBox VM summary showing the OS, memory, and disk allocation. -->
-![VirtualBox Windows Server VM configuration](../images/setup/server-vm-configuration.png)
+<!-- Screenshot placeholder: ../images/setup/server-vm-configuration.png — VirtualBox Windows Server VM configuration. -->
 
 <!-- Screenshot: Windows Server edition selection showing Desktop Experience. -->
-![Windows Server installation edition](../images/setup/server-edition-selection.png)
+<!-- Screenshot placeholder: ../images/setup/server-edition-selection.png — Windows Server installation edition. -->
 
 <!-- Screenshot: First Windows Server desktop after sign-in. -->
-![Windows Server initial desktop](../images/setup/server-first-login.png)
+<!-- Screenshot placeholder: ../images/setup/server-first-login.png — Windows Server initial desktop. -->
 
 ## 3. Configure the server name
 
@@ -50,7 +50,7 @@ The server was renamed to `AD-DC01`.
 6. Sign in again and confirm the new hostname.
 
 <!-- Screenshot: Server Manager > Local Server showing AD-DC01. -->
-![Server hostname](../images/setup/server-hostname.png)
+<!-- Screenshot placeholder: ../images/setup/server-hostname.png — Server hostname. -->
 
 ## 4. Configure a static IPv4 address
 
@@ -74,13 +74,13 @@ A domain controller should use a stable IP address so clients can consistently l
 9. Test connectivity to the gateway with `ping 192.168.1.1`.
 
 <!-- Screenshot: IPv4 properties with the static address, gateway, and DNS. -->
-![Static IPv4 configuration](../images/setup/static-ip-configuration.png)
+<!-- Screenshot placeholder: ../images/setup/static-ip-configuration.png — Static IPv4 configuration. -->
 
 <!-- Screenshot: ipconfig /all output confirming the server network settings. -->
-![Server IP verification](../images/setup/server-ip-verification.png)
+<!-- Screenshot placeholder: ../images/setup/server-ip-verification.png — Server IP verification. -->
 
 <!-- Screenshot: Successful ping to the pfSense gateway. -->
-![Gateway connectivity test](../images/setup/gateway-ping.png)
+<!-- Screenshot placeholder: ../images/setup/gateway-ping.png — Gateway connectivity test. -->
 
 ## 5. Install Active Directory Domain Services
 
@@ -96,10 +96,10 @@ A domain controller should use a stable IP address so clients can consistently l
 Installing the AD DS role does not automatically make the server a domain controller. The server must be promoted in the next section.
 
 <!-- Screenshot: Add Roles and Features wizard with AD DS selected. -->
-![AD DS role selection](../images/setup/add-ad-ds-role.png)
+<!-- Screenshot placeholder: ../images/setup/add-ad-ds-role.png — AD DS role selection. -->
 
 <!-- Screenshot: AD DS role installation completed. -->
-![AD DS role installation complete](../images/setup/ad-ds-installation-complete.png)
+<!-- Screenshot placeholder: ../images/setup/ad-ds-installation-complete.png — AD DS role installation complete. -->
 
 ## 6. Promote the server and create a new forest
 
@@ -115,19 +115,19 @@ Installing the AD DS role does not automatically make the server a domain contro
 10. Allow the server to restart after promotion.
 
 <!-- Screenshot: Deployment Configuration page with Add a new forest and adlab.test. -->
-![New forest configuration](../images/setup/new-forest-configuration.png)
+<!-- Screenshot placeholder: ../images/setup/new-forest-configuration.png — New forest configuration. -->
 
 <!-- Screenshot: Domain Controller Options showing DNS and Global Catalog enabled and RODC disabled. -->
-![Domain controller options](../images/setup/domain-controller-options.png)
+<!-- Screenshot placeholder: ../images/setup/domain-controller-options.png — Domain controller options. -->
 
 <!-- Screenshot: Additional Options page showing ADLAB as the NetBIOS domain name. -->
-![NetBIOS domain name](../images/setup/netbios-domain-name.png)
+<!-- Screenshot placeholder: ../images/setup/netbios-domain-name.png — NetBIOS domain name. -->
 
 <!-- Screenshot: Prerequisite Check results. -->
-![Promotion prerequisite check](../images/setup/promotion-prerequisite-check.png)
+<!-- Screenshot placeholder: ../images/setup/promotion-prerequisite-check.png — Promotion prerequisite check. -->
 
 <!-- Screenshot: Promotion completion or restart prompt. -->
-![Domain controller promotion complete](../images/setup/promotion-complete.png)
+<!-- Screenshot placeholder: ../images/setup/promotion-complete.png — Domain controller promotion complete. -->
 
 ### Promotion warnings observed
 
@@ -157,13 +157,13 @@ The host lookup returned `192.168.1.10`, and the LDAP SRV lookup returned a serv
 An `nslookup adlab.test 192.168.1.10` query also returned the domain answer after an initial timeout/unknown-server preamble. The lookup itself succeeded; no further troubleshooting was performed during this phase.
 
 <!-- Screenshot: DNS Manager showing the adlab.test forward lookup zone. -->
-![DNS forward lookup zone](../images/setup/dns-forward-zone.png)
+<!-- Screenshot placeholder: ../images/setup/dns-forward-zone.png — DNS forward lookup zone. -->
 
 <!-- Screenshot: Resolve-DnsName host record result. -->
-![DNS host record verification](../images/setup/dns-host-record-check.png)
+<!-- Screenshot placeholder: ../images/setup/dns-host-record-check.png — DNS host record verification. -->
 
 <!-- Screenshot: LDAP SRV record lookup result. -->
-![Active Directory SRV record verification](../images/setup/dns-srv-record-check.png)
+<!-- Screenshot placeholder: ../images/setup/dns-srv-record-check.png — Active Directory SRV record verification. -->
 
 ## 8. Verify the domain controller
 
@@ -182,16 +182,16 @@ The following checks were completed after promotion.
 | `nltest /dsgetdc:adlab.test` | Domain controller discovery succeeded |
 
 <!-- Screenshot: whoami, USERDOMAIN, and LOGONSERVER output. -->
-![Domain identity verification](../images/setup/domain-identity-check.png)
+<!-- Screenshot placeholder: ../images/setup/domain-identity-check.png — Domain identity verification. -->
 
 <!-- Screenshot: Get-ADDomain and Get-ADForest output. -->
-![Domain and forest information](../images/setup/domain-forest-check.png)
+<!-- Screenshot placeholder: ../images/setup/domain-forest-check.png — Domain and forest information. -->
 
 <!-- Screenshot: net share output showing SYSVOL and NETLOGON. -->
-![SYSVOL and NETLOGON shares](../images/setup/domain-shares-check.png)
+<!-- Screenshot placeholder: ../images/setup/domain-shares-check.png — SYSVOL and NETLOGON shares. -->
 
 <!-- Screenshot: Successful nltest domain controller discovery. -->
-![Domain controller discovery](../images/setup/domain-controller-discovery.png)
+<!-- Screenshot placeholder: ../images/setup/domain-controller-discovery.png — Domain controller discovery. -->
 
 ### Service health
 
@@ -211,13 +211,13 @@ The following services were checked and reported as **Running**:
 - `Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.adlab.test`: returned the domain-controller locator record.
 
 <!-- Screenshot: Services console showing AD-related services running. -->
-![Active Directory services](../images/setup/ad-services-running.png)
+<!-- Screenshot placeholder: ../images/setup/ad-services-running.png — Active Directory services. -->
 
 <!-- Screenshot: dcdiag summary showing successful tests. -->
-![DCDIAG verification](../images/setup/dcdiag-check.png)
+<!-- Screenshot placeholder: ../images/setup/dcdiag-check.png — DCDIAG verification. -->
 
 <!-- Screenshot: dcdiag /test:dns successful result. -->
-![DNS diagnostic verification](../images/setup/dcdiag-dns-check.png)
+<!-- Screenshot placeholder: ../images/setup/dcdiag-dns-check.png — DNS diagnostic verification. -->
 
 ## 9. Configure and join a Windows client (next milestone)
 
