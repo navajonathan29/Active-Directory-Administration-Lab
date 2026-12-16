@@ -14,7 +14,7 @@ The lab begins with a Windows Server domain controller and will expand to includ
 - Configure and verify Group Policy settings.
 - Document procedures with screenshots and validation results.
 
-## Lab environment
+## Lab Overview
 
 | Component | Configuration |
 |---|---|
@@ -25,33 +25,38 @@ The lab begins with a Windows Server domain controller and will expand to includ
 | NetBIOS domain | `ADLAB` |
 | Domain controller / DNS IP | `192.168.1.10` |
 | Default gateway | `192.168.1.1` |
-| Client machine | Windows 11 Pro (planned) |
+| Client machine | Windows 11 Pro (planned) |  
 
-The domain controller is connected to the lab network behind the pfSense gateway. Windows client setup and domain joining are the next deployment milestone.
+The domain controller is connected to the lab network behind the pfSense gateway.  
 
 ## Requirements
 
-- Oracle VirtualBox
-- Windows Server 2022 installation media
-- Windows 11 Pro installation media for the domain client
+- [Oracle VirtualBox](https://www.virtualbox.org/wiki/Downloads)
+- [Windows Server 2022 Standard Evaluation (Desktop Experience)](https://www.microsoft.com/en-us/evalcenter/download-windows-server-2022)
+- [Windows 11 Pro installation media](https://www.microsoft.com/en-us/software-download/windows11) for the domain client
 - Sufficient host resources to run the virtual machines
+  - 8GB of ram
+  - 100GB of disk space
 - A virtual network that allows the client to communicate with the domain controller
-
-## Network overview
-
-The domain controller uses a static address so domain clients can consistently use it for DNS.
-
-<!-- Add the lab network diagram at images/diagrams/ad-lab-network.png when it is ready. -->
 
 ## Documentation
 
 ### 1. [Lab Setup Guide](./docs/lab-setup-guide.md)
 
-Covers VirtualBox preparation, Windows Server installation, initial server configuration, static IP configuration, AD DS deployment, DNS, validation, and the planned Windows client domain join.
+Covers initial preparation, installation, configuration, and deployment of Windows Server/Active Directory
 
 ### 2. [Active Directory Administration Tasks](./docs/active-directory-tasks.md)
 
-A practical reference for common administration activities, including user accounts, password resets, account unlocks, logon hours, groups, OUs, and Group Policy. Procedures are marked as exercises to complete and document as the lab progresses.
+A practical reference for common administration activities such as:  
+- Creating and managing user accounts
+- Password resets
+- Account unlocks
+- Logon hours
+- Groups
+- OUs
+- GPOs
+  
+Procedures are marked as exercises to complete and document as the lab progresses.
 
 ## Project status
 
