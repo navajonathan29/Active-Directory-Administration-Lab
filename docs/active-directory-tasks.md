@@ -27,7 +27,7 @@ This guide will document common Active Directory tasks performed in the `adlab.t
 7. Finish the wizard and confirm the account appears in the selected OU.
 
 <!-- Screenshot: New User wizard with example lab account details. -->
-![Create a domain user](../images/tasks/create-domain-user.png)
+<!-- Screenshot placeholder: ../images/tasks/create-domain-user.png — Create a domain user. -->
 
 ### 1.2 Reset a user's password
 
@@ -39,7 +39,7 @@ This guide will document common Active Directory tasks performed in the `adlab.t
 6. Confirm the reset operation.
 
 <!-- Screenshot: Reset Password dialog. -->
-![Reset a domain user's password](../images/tasks/reset-user-password.png)
+<!-- Screenshot placeholder: ../images/tasks/reset-user-password.png — Reset a domain user's password. -->
 
 ### 1.3 Unlock a user account
 
@@ -50,7 +50,7 @@ This guide will document common Active Directory tasks performed in the `adlab.t
 5. Apply the change and verify the account can authenticate in the lab.
 
 <!-- Screenshot: Account tab showing the Unlock account option. -->
-![Unlock a user account](../images/tasks/unlock-user-account.png)
+<!-- Screenshot placeholder: ../images/tasks/unlock-user-account.png — Unlock a user account. -->
 
 ### 1.4 Disable and re-enable an account
 
@@ -60,7 +60,7 @@ This guide will document common Active Directory tasks performed in the `adlab.t
 4. To restore access for the exercise, right-click the account and select **Enable Account**.
 
 <!-- Screenshot: Context menu showing Disable Account / Enable Account. -->
-![Disable or enable a user account](../images/tasks/disable-enable-user.png)
+<!-- Screenshot placeholder: ../images/tasks/disable-enable-user.png — Disable or enable a user account. -->
 
 ### 1.5 Configure user logon hours
 
@@ -72,7 +72,7 @@ This guide will document common Active Directory tasks performed in the `adlab.t
 6. Verify the setting in the account properties.
 
 <!-- Screenshot: Logon Hours schedule with the lab's test schedule. -->
-![Configure user logon hours](../images/tasks/configure-logon-hours.png)
+<!-- Screenshot placeholder: ../images/tasks/configure-logon-hours.png — Configure user logon hours. -->
 
 ## 2. Group management
 
@@ -85,7 +85,7 @@ This guide will document common Active Directory tasks performed in the `adlab.t
 5. Create the group and verify it appears in the OU.
 
 <!-- Screenshot: New Group dialog showing the group name, scope, and type. -->
-![Create a security group](../images/tasks/create-security-group.png)
+<!-- Screenshot placeholder: ../images/tasks/create-security-group.png — Create a security group. -->
 
 ### 2.2 Add and remove group members
 
@@ -97,7 +97,7 @@ This guide will document common Active Directory tasks performed in the `adlab.t
 6. Verify the final membership list.
 
 <!-- Screenshot: Group Properties > Members showing lab users. -->
-![Manage group membership](../images/tasks/manage-group-membership.png)
+<!-- Screenshot placeholder: ../images/tasks/manage-group-membership.png — Manage group membership. -->
 
 ## 3. Organizational unit management
 
@@ -111,7 +111,7 @@ This guide will document common Active Directory tasks performed in the `adlab.t
 6. Create the OU and verify it appears in the directory tree.
 
 <!-- Screenshot: New Organizational Unit dialog. -->
-![Create an organizational unit](../images/tasks/create-organizational-unit.png)
+<!-- Screenshot placeholder: ../images/tasks/create-organizational-unit.png — Create an organizational unit. -->
 
 ### 3.2 Organize directory objects
 
@@ -121,7 +121,7 @@ This guide will document common Active Directory tasks performed in the `adlab.t
 4. Document the OU structure and the reason for the organization.
 
 <!-- Screenshot: Active Directory Users and Computers showing the completed OU structure. -->
-![Organize Active Directory objects](../images/tasks/organize-directory-objects.png)
+<!-- Screenshot placeholder: ../images/tasks/organize-directory-objects.png — Organize Active Directory objects. -->
 
 ## 4. Group Policy management
 
@@ -136,7 +136,7 @@ This guide will document common Active Directory tasks performed in the `adlab.t
 7. Keep the policy scoped to the intended test OU.
 
 <!-- Screenshot: Group Policy Management showing a newly created and linked GPO. -->
-![Create and link a GPO](../images/tasks/create-link-gpo.png)
+<!-- Screenshot placeholder: ../images/tasks/create-link-gpo.png — Create and link a GPO. -->
 
 ### 4.2 Configure a domain password policy
 
@@ -150,7 +150,7 @@ Password policy settings for the domain account policy are normally configured i
 6. On the client, refresh policy and verify the resulting behavior.
 
 <!-- Screenshot: Group Policy Editor showing Password Policy settings. -->
-![Configure password policy](../images/tasks/configure-password-policy.png)
+<!-- Screenshot placeholder: ../images/tasks/configure-password-policy.png — Configure password policy. -->
 
 ### 4.3 Configure account lockout policy
 
@@ -161,7 +161,7 @@ Password policy settings for the domain account policy are normally configured i
 5. Apply policy and verify the setting on the client.
 
 <!-- Screenshot: Group Policy Editor showing Account Lockout Policy. -->
-![Configure account lockout policy](../images/tasks/configure-account-lockout.png)
+<!-- Screenshot placeholder: ../images/tasks/configure-account-lockout.png — Configure account lockout policy. -->
 
 ### 4.4 Configure a desktop policy
 
@@ -172,7 +172,7 @@ Password policy settings for the domain account policy are normally configured i
 5. Refresh Group Policy on the client and verify the setting.
 
 <!-- Screenshot: Group Policy Editor showing the selected desktop policy. -->
-![Configure a desktop policy](../images/tasks/configure-desktop-policy.png)
+<!-- Screenshot placeholder: ../images/tasks/configure-desktop-policy.png — Configure a desktop policy. -->
 
 ## 5. Verify Group Policy on the client
 
@@ -186,10 +186,10 @@ After the Windows client is joined to the domain and placed in the appropriate O
 6. Compare the applied policies with the GPO links and security filtering configured in Group Policy Management.
 
 <!-- Screenshot: gpupdate /force completing successfully on the client. -->
-![Refresh Group Policy](../images/tasks/gpupdate-client.png)
+<!-- Screenshot placeholder: ../images/tasks/gpupdate-client.png — Refresh Group Policy. -->
 
 <!-- Screenshot: gpresult /r showing the expected GPOs. -->
-![Verify applied Group Policy](../images/tasks/gpresult-client.png)
+<!-- Screenshot placeholder: ../images/tasks/gpresult-client.png — Verify applied Group Policy. -->
 
 ## 6. Troubleshooting notes
 
