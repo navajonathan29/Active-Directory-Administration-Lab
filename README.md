@@ -1,11 +1,17 @@
 
 <h1 align="center">Active Directory Administration Lab</h1>
 
+<p align="center">
+  <img width="658" height="330" alt="image" src="images/AD_LAB_PIC.jpg" />
+</p>  
+
+## Project Overview
+
 A hands-on home lab built with Oracle VirtualBox and Windows Server 2022 to practice deploying and administering an Active Directory domain.
 
 The lab begins with a Windows Server domain controller and will expand to include a Windows client joined to the domain. The administration guide documents common help desk and systems administration tasks using Active Directory Users and Computers and Group Policy.
 
-## Lab objectives
+## Objectives
 
 - Install and configure Windows Server 2022.
 - Deploy Active Directory Domain Services (AD DS) and DNS.
@@ -15,7 +21,7 @@ The lab begins with a Windows Server domain controller and will expand to includ
 - Configure and verify Group Policy settings.
 - Document procedures with screenshots and validation results.
 
-## Lab Overview
+## Lab configuration
 
 | Component | Configuration |
 |---|---|
