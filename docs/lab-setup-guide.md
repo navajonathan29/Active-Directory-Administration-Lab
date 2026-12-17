@@ -23,20 +23,24 @@ The server is connected to the lab network and uses the pfSense LAN gateway at `
 
 1. Open VirtualBox and create a new virtual machine.
 2. Select the Windows Server 2022 ISO.
+<img width="633" height="186" alt="image" src="https://github.com/user-attachments/assets/69d156a9-c019-4b02-8c50-87b3ab5434d6" />  
+  
 3. Assign 4 GB of memory and create a 50 GB virtual disk.
-4. Connect the VM to the intended lab network.
+<img width="633" height="136" alt="image" src="https://github.com/user-attachments/assets/ded1faa3-154a-4dd4-90e9-2257e9413e81" />
+<img width="626" height="259" alt="image" src="https://github.com/user-attachments/assets/89762959-e5cd-44ce-b6b9-f3ce7e604ef9" />
+
+4. Connect the VM to the intended lab network. In my case, it's an Internal Lan Network since I have it isolated from my home network. NAT will most likely be the preferred option.
+<img width="760" height="283" alt="image" src="https://github.com/user-attachments/assets/f812ed2a-9bfb-4dec-8469-904db73c28a7" />
+
+
 5. Start the VM and follow the Windows installation wizard.
 6. Select **Windows Server 2022 Standard Evaluation (Desktop Experience)**.
+<img width="681" height="507" alt="image" src="https://github.com/user-attachments/assets/65b7dd61-94ee-4b6f-9511-b9cb747eee29" />
+
 7. Complete installation, set the local Administrator password, and sign in.
+<img width="421" height="386" alt="image" src="https://github.com/user-attachments/assets/6f0df0e0-a7c2-4eb3-9970-cef478e00c34" />
 
-<!-- Screenshot: VirtualBox VM summary showing the OS, memory, and disk allocation. -->
-<!-- Screenshot placeholder: ../images/setup/server-vm-configuration.png — VirtualBox Windows Server VM configuration. -->
-
-<!-- Screenshot: Windows Server edition selection showing Desktop Experience. -->
-<!-- Screenshot placeholder: ../images/setup/server-edition-selection.png — Windows Server installation edition. -->
-
-<!-- Screenshot: First Windows Server desktop after sign-in. -->
-<!-- Screenshot placeholder: ../images/setup/server-first-login.png — Windows Server initial desktop. -->
+Note: To "Press Ctrl+Alt+Delete to unlock", click input -> keyboard -> Insert Ctrl-Alt-Delete
 
 ## 3. Configure the server name
 
@@ -46,12 +50,12 @@ The server was renamed to `AD-DC01`.
 2. Select **Local Server**.
 3. Click the current computer name.
 4. Select **Change** and enter `AD-DC01`.
+<img width="696" height="481" alt="image" src="https://github.com/user-attachments/assets/5de5f16e-63e0-4b3b-81f6-0b23267b914a" />
+  
 5. Apply the change and restart when prompted.
 6. Sign in again and confirm the new hostname.
-
-<!-- Screenshot: Server Manager > Local Server showing AD-DC01. -->
-<!-- Screenshot placeholder: ../images/setup/server-hostname.png — Server hostname. -->
-
+<img width="242" height="28" alt="image" src="https://github.com/user-attachments/assets/0d5501f9-6644-4667-a42f-1d48b6f363f1" />
+  
 ## 4. Configure a static IPv4 address
 
 A domain controller should use a stable IP address so clients can consistently locate its DNS and directory services.
@@ -64,34 +68,39 @@ A domain controller should use a stable IP address so clients can consistently l
 | Preferred DNS server | `192.168.1.10` |
 
 1. Open the Network Connections window by running `ncpa.cpl`.
+<img width="409" height="225" alt="image" src="https://github.com/user-attachments/assets/5fdaaf98-2685-464f-8a8f-bde8bc4c0d20" />
+  
 2. Right-click the active Ethernet adapter and select **Properties**.
 3. Open **Internet Protocol Version 4 (TCP/IPv4)**.
 4. Select **Use the following IP address**.
 5. Enter the IP address, subnet mask, and gateway from the table.
 6. Set the preferred DNS server to `192.168.1.10`.
+<img width="770" height="513" alt="image" src="https://github.com/user-attachments/assets/3792798f-f531-42e2-9b73-97fc3853ebde" />
+  
 7. Apply the settings.
 8. Run `ipconfig /all` to confirm the configuration.
+<img width="496" height="229" alt="image" src="https://github.com/user-attachments/assets/6749fe25-52fa-426a-bd08-eba30a70cd20" />
+  
 9. Test connectivity to the gateway with `ping 192.168.1.1`.
-
-<!-- Screenshot: IPv4 properties with the static address, gateway, and DNS. -->
-<!-- Screenshot placeholder: ../images/setup/static-ip-configuration.png — Static IPv4 configuration. -->
-
-<!-- Screenshot: ipconfig /all output confirming the server network settings. -->
-<!-- Screenshot placeholder: ../images/setup/server-ip-verification.png — Server IP verification. -->
-
-<!-- Screenshot: Successful ping to the pfSense gateway. -->
-<!-- Screenshot placeholder: ../images/setup/gateway-ping.png — Gateway connectivity test. -->
+<img width="389" height="107" alt="image" src="https://github.com/user-attachments/assets/f8c89afd-fb43-4119-b8f9-07ce9701521f" />
+  
 
 ## 5. Install Active Directory Domain Services
 
 1. Open **Server Manager**.
 2. Select **Manage > Add Roles and Features**.
+<img width="300" height="171" alt="image" src="https://github.com/user-attachments/assets/5a0af04c-4229-4aee-93de-de2c6ff1c1ba" />
+  
 3. Choose **Role-based or feature-based installation**.
 4. Select the local server, `AD-DC01`.
 5. Select **Active Directory Domain Services**.
+<img width="525" height="290" alt="image" src="https://github.com/user-attachments/assets/92b3a46d-c3af-4308-b8e4-e00f14cfa694" />
+  
 6. Accept the required features when prompted.
 7. Continue through the wizard and select **Install**.
 8. Wait for the role installation to complete.
+<img width="489" height="402" alt="image" src="https://github.com/user-attachments/assets/7752afb2-e23d-4413-ba8c-0435d6d22e91" />
+  
 
 Installing the AD DS role does not automatically make the server a domain controller. The server must be promoted in the next section.
 
@@ -105,14 +114,20 @@ Installing the AD DS role does not automatically make the server a domain contro
 
 1. In Server Manager, select the notification flag.
 2. Choose **Promote this server to a domain controller**.
+<img width="341" height="317" alt="image" src="https://github.com/user-attachments/assets/d7e7d609-9e38-4807-b0e7-a7e4e29da502" />
+  
 3. Select **Add a new forest**.
 4. Enter `adlab.test` as the root domain name.
-5. On Domain Controller Options, leave **DNS Server** and **Global Catalog** enabled. Leave **Read Only Domain Controller (RODC)** disabled.
-6. Set and securely retain the Directory Services Restore Mode (DSRM) password.
-7. Review the DNS, NetBIOS, database, log, and SYSVOL pages. This lab retained the default NTDS database, log, and SYSVOL paths.
-8. Confirm the NetBIOS domain name is `ADLAB`.
-9. Review the prerequisite check and begin installation.
-10. Allow the server to restart after promotion.
+<img width="631" height="255" alt="image" src="https://github.com/user-attachments/assets/539a45bc-1b54-4d2d-8f58-64ec46db00ea" />
+  
+6. On Domain Controller Options, leave **DNS Server** and **Global Catalog** enabled. Leave **Read Only Domain Controller (RODC)** disabled.
+7. Set and securely retain the Directory Services Restore Mode (DSRM) password. (This should be a different password from the admin account's password)
+<img width="634" height="345" alt="image" src="https://github.com/user-attachments/assets/77297b54-df68-48e1-9ce1-487013233fb6" />
+  
+9. Review the DNS, NetBIOS, database, log, and SYSVOL pages. This lab retained the default NTDS database, log, and SYSVOL paths.
+10. Confirm the NetBIOS domain name is `ADLAB`.
+11. Review the prerequisite check and begin installation.
+12. Allow the server to restart after promotion.
 
 <!-- Screenshot: Deployment Configuration page with Add a new forest and adlab.test. -->
 <!-- Screenshot placeholder: ../images/setup/new-forest-configuration.png — New forest configuration. -->
@@ -157,13 +172,9 @@ The host lookup returned `192.168.1.10`, and the LDAP SRV lookup returned a serv
 An `nslookup adlab.test 192.168.1.10` query also returned the domain answer after an initial timeout/unknown-server preamble. The lookup itself succeeded; no further troubleshooting was performed during this phase.
 
 <!-- Screenshot: DNS Manager showing the adlab.test forward lookup zone. -->
-<!-- Screenshot placeholder: ../images/setup/dns-forward-zone.png — DNS forward lookup zone. -->
-
 <!-- Screenshot: Resolve-DnsName host record result. -->
-<!-- Screenshot placeholder: ../images/setup/dns-host-record-check.png — DNS host record verification. -->
-
 <!-- Screenshot: LDAP SRV record lookup result. -->
-<!-- Screenshot placeholder: ../images/setup/dns-srv-record-check.png — Active Directory SRV record verification. -->
+
 
 ## 8. Verify the domain controller
 
@@ -182,16 +193,10 @@ The following checks were completed after promotion.
 | `nltest /dsgetdc:adlab.test` | Domain controller discovery succeeded |
 
 <!-- Screenshot: whoami, USERDOMAIN, and LOGONSERVER output. -->
-<!-- Screenshot placeholder: ../images/setup/domain-identity-check.png — Domain identity verification. -->
-
 <!-- Screenshot: Get-ADDomain and Get-ADForest output. -->
-<!-- Screenshot placeholder: ../images/setup/domain-forest-check.png — Domain and forest information. -->
-
 <!-- Screenshot: net share output showing SYSVOL and NETLOGON. -->
-<!-- Screenshot placeholder: ../images/setup/domain-shares-check.png — SYSVOL and NETLOGON shares. -->
-
 <!-- Screenshot: Successful nltest domain controller discovery. -->
-<!-- Screenshot placeholder: ../images/setup/domain-controller-discovery.png — Domain controller discovery. -->
+
 
 ### Service health
 
