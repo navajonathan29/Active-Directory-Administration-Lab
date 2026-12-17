@@ -1,4 +1,5 @@
-# Active Directory Administration Lab
+
+<h1 align="center">Active Directory Administration Lab</h1>
 
 A hands-on home lab built with Oracle VirtualBox and Windows Server 2022 to practice deploying and administering an Active Directory domain.
 
