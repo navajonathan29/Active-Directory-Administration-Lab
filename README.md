@@ -21,20 +21,6 @@ The lab begins with a Windows Server domain controller and will expand to includ
 - Configure and verify Group Policy settings.
 - Document procedures with screenshots and validation results.
 
-## Lab configuration
-
-| Component | Configuration |
-|---|---|
-| Hypervisor | Oracle VirtualBox 7.2 |
-| Domain controller | Windows Server 2022 Standard Evaluation (Desktop Experience) |
-| Server name | `AD-DC01` |
-| Domain | `adlab.test` |
-| NetBIOS domain | `ADLAB` |
-| Domain controller / DNS IP | `192.168.1.10` |
-| Default gateway | `192.168.1.1` |
-| Client machine | Windows 11 Pro (planned) |  
-
-The domain controller is connected to the lab network behind the pfSense gateway.  
 
 ## Requirements
 
