@@ -233,12 +233,25 @@ The domain controller is deployed and validated. The next phase is to create a W
 Planned steps:
 
 1. Create a Windows 11 Pro VM in VirtualBox.
-2. Connect it to the same lab network as `AD-DC01`.
-3. Configure its DNS server as `192.168.1.10`.
-4. Verify that the client can resolve `adlab.test` and `AD-DC01.adlab.test`.
-5. Join the client to the `adlab.test` domain using an authorized domain account.
-6. Restart and sign in with a domain account.
-7. Verify the client domain membership and domain-controller connectivity.
+- Name the VM and attach the ISO file.  
+  - Note: Choose Windows 11 Pro for OS Edition.  
+<img width="622" height="254" alt="image" src="https://github.com/user-attachments/assets/b7021c1a-f0e4-444a-ad94-608d8f6a7a7c" />
+
+  
+- Allocate 4GB of RAM and 2 CPU cores  
+<img width="621" height="141" alt="image" src="https://github.com/user-attachments/assets/c72b6e47-2892-4c4f-980a-15b1656f5c96" />  
+  
+- Create a 50GB Virtual Hard Disk  
+<img width="618" height="233" alt="image" src="https://github.com/user-attachments/assets/bcdc52be-18f0-46d9-ac4b-263d7256f437" />
+  
+3. Connect it to the same lab network as `AD-DC01`.
+<img width="566" height="255" alt="image" src="https://github.com/user-attachments/assets/faab4e60-53ac-46a4-80f7-c797a1b50081" />
+  
+5. Configure its DNS server as `192.168.1.10`.
+6. Verify that the client can resolve `adlab.test` and `AD-DC01.adlab.test`.
+7. Join the client to the `adlab.test` domain using an authorized domain account.
+8. Restart and sign in with a domain account.
+9. Verify the client domain membership and domain-controller connectivity.
 
 <!-- Add client VM and domain-join screenshots here after completing this milestone. -->
 
