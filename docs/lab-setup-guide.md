@@ -244,14 +244,26 @@ Planned steps:
 - Create a 50GB Virtual Hard Disk  
 <img width="618" height="233" alt="image" src="https://github.com/user-attachments/assets/bcdc52be-18f0-46d9-ac4b-263d7256f437" />
   
-3. Connect it to the same lab network as `AD-DC01`.
+2. Connect it to the same lab network as `AD-DC01`.
 <img width="566" height="255" alt="image" src="https://github.com/user-attachments/assets/faab4e60-53ac-46a4-80f7-c797a1b50081" />
-  
-5. Configure its DNS server as `192.168.1.10`.
-6. Verify that the client can resolve `adlab.test` and `AD-DC01.adlab.test`.
-7. Join the client to the `adlab.test` domain using an authorized domain account.
-8. Restart and sign in with a domain account.
-9. Verify the client domain membership and domain-controller connectivity.
+
+3. Boot VM and go through initial installation wizard
+- Note: When this VM boots, **press any key** when prompted or else the VirtualBox skip the ISO file and give an error message.  
+<img width="1002" height="563" alt="image" src="https://github.com/user-attachments/assets/97bfdd2b-4911-4698-b544-086f588eafd9" />
+
+- Rename the device to `AD-CLINET01`
+<img width="909" height="667" alt="image" src="https://github.com/user-attachments/assets/f1039394-85e3-472d-ace7-93701f9ea54a" />
+
+- Set up for personal use
+  - Since I'm not enrolling this VM in Microsoft Entra ID or an organization's device-management system, I set up for personal use then manually join this VM to the Active Directory Domain `adlab.test`.
+<img width="386" height="379" alt="image" src="https://github.com/user-attachments/assets/96dab6c6-3c9c-495f-9f61-f6b14a4bedfd" />
+
+
+4. Configure its DNS server as `192.168.1.10`.
+5. Verify that the client can resolve `adlab.test` and `AD-DC01.adlab.test`.
+6. Join the client to the `adlab.test` domain using an authorized domain account.
+7. Restart and sign in with a domain account.
+8. Verify the client domain membership and domain-controller connectivity.
 
 <!-- Add client VM and domain-join screenshots here after completing this milestone. -->
 
