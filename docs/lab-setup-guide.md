@@ -254,8 +254,9 @@ Planned steps:
 - Rename the device to `AD-CLINET01`
 <img width="909" height="667" alt="image" src="https://github.com/user-attachments/assets/f1039394-85e3-472d-ace7-93701f9ea54a" />
 
-- Set up for personal use
-  - Since I'm not enrolling this VM in Microsoft Entra ID or an organization's device-management system, I set up for personal use then manually join this VM to the Active Directory Domain `adlab.test`.
+- When asked **How would you like to set up this device?**, select **Set up for work or school**, then select **Next**.
+  - At the Microsoft sign-in screen, select **Sign-in options**, then choose **Domain join instead**.
+  - Create a local Windows account with a username and password. This does not join the computer to Active Directory during Windows setup; the domain join will be completed manually in a later step.
 <img width="386" height="379" alt="image" src="https://github.com/user-attachments/assets/96dab6c6-3c9c-495f-9f61-f6b14a4bedfd" />
 
 
