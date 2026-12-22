@@ -104,12 +104,6 @@ A domain controller should use a stable IP address so clients can consistently l
 
 Installing the AD DS role does not automatically make the server a domain controller. The server must be promoted in the next section.
 
-<!-- Screenshot: Add Roles and Features wizard with AD DS selected. -->
-<!-- Screenshot placeholder: ../images/setup/add-ad-ds-role.png — AD DS role selection. -->
-
-<!-- Screenshot: AD DS role installation completed. -->
-<!-- Screenshot placeholder: ../images/setup/ad-ds-installation-complete.png — AD DS role installation complete. -->
-
 ## 6. Promote the server and create a new forest
 
 1. In Server Manager, select the notification flag.
@@ -215,22 +209,9 @@ The following services were checked and reported as **Running**:
 - `Resolve-DnsName AD-DC01.adlab.test`: resolved to `192.168.1.10`.
 - `Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.adlab.test`: returned the domain-controller locator record.
 
-<!-- Screenshot: Services console showing AD-related services running. -->
-<!-- Screenshot placeholder: ../images/setup/ad-services-running.png — Active Directory services. -->
+## 9. Configure and join a Windows client
 
-<!-- Screenshot: dcdiag summary showing successful tests. -->
-<!-- Screenshot placeholder: ../images/setup/dcdiag-check.png — DCDIAG verification. -->
-
-<!-- Screenshot: dcdiag /test:dns successful result. -->
-<!-- Screenshot placeholder: ../images/setup/dcdiag-dns-check.png — DNS diagnostic verification. -->
-
-## 9. Configure and join a Windows client (next milestone)
-
-<badge>Pending</badge>
-
-The domain controller is deployed and validated. The next phase is to create a Windows 11 Pro client VM on the same lab network.
-
-Planned steps:
+The domain controller is deployed and validated. This phase focuses on creating a Windows 11 Pro client VM on the same lab network.
 
 1. Create a Windows 11 Pro VM in VirtualBox.
 - Name the VM and attach the ISO file.  
@@ -277,10 +258,32 @@ On AD-CLIENT01:
   
 
 6. Join the client to the `adlab.test` domain using an authorized domain account.
+- On AD-CLIENT01:
+  - Open Settings -> System -> About.
+  - Under *Related Links*, select **Domain or workgroup** (or **Advanced system settings**, then the Computer Name tab.)
+  <img width="637" height="317" alt="image" src="https://github.com/user-attachments/assets/a0825a89-5295-4d98-a32a-0c119737b739" />
+  
+  - Click **Change**.
+  - Under *Member of*, Select **Domain**
+  - Enter: `adlab.test`
+  <img width="721" height="390" alt="image" src="https://github.com/user-attachments/assets/7c5aa726-0a23-44a7-85aa-7955784ab87c" />
+  
+  - Once Windows prompts you for credentials, use your administrator account: `ADLAB\Administrator`.
+  <img width="443" height="351" alt="image" src="https://github.com/user-attachments/assets/dc4857e2-9aee-4ae1-9ee6-c131c44379a0" />
+  
 7. Restart and sign in with a domain account.
-8. Verify the client domain membership and domain-controller connectivity.
+  - Click **Other User** and sign in with `ADLAB\Administrator`
+<img width="389" height="523" alt="image" src="https://github.com/user-attachments/assets/7d3cbb80-fc49-42ee-af00-ec12fa51165c" />
+  
+8. Verify the client domain membership and domain-controller connectivity with the following commands:  
 
-<!-- Add client VM and domain-join screenshots here after completing this milestone. -->
+| Command | Expected Output | 
+| --- | --- |
+| `whoami` | adlab\administrator |
+| `%USERDOMAIN%` | ADLAB |
+| `%LOGONSERVER%` | \\AD-DC01 |
+
+<img width="391" height="167" alt="image" src="https://github.com/user-attachments/assets/cdf700d4-99bb-48b8-8f47-95ad7bc83607" />
 
 ## Completion status
 
@@ -291,4 +294,4 @@ On AD-CLIENT01:
 - [x] New forest `adlab.test` created
 - [x] DNS validated
 - [x] Domain controller health checks passed
-- [ ] Windows 11 Pro client joined to the domain
+- [x] Windows 11 Pro client joined to the domain
