@@ -281,7 +281,7 @@ On AD-CLIENT01:
 | --- | --- |
 | `whoami` | adlab\administrator |
 | `%USERDOMAIN%` | ADLAB |
-| `%LOGONSERVER%` | \\AD-DC01 |
+| `%LOGONSERVER%` | \\\AD-DC01 |
 
 <img width="391" height="167" alt="image" src="https://github.com/user-attachments/assets/cdf700d4-99bb-48b8-8f47-95ad7bc83607" />
 
