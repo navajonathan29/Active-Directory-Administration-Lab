@@ -260,8 +260,22 @@ Planned steps:
 <img width="386" height="379" alt="image" src="https://github.com/user-attachments/assets/96dab6c6-3c9c-495f-9f61-f6b14a4bedfd" />
 
 
-4. Configure its DNS server as `192.168.1.10`.
-5. Verify that the client can resolve `adlab.test` and `AD-DC01.adlab.test`.
+4. Configure its DNS server as `192.168.1.10`.  
+On AD-CLIENT01:  
+- Open Settings → Network & Internet → Ethernet.  
+- Find DNS server assignment and click Edit.  
+- Change the setting from Automatic (DHCP) to Manual.  
+- Turn IPv4 on.  
+- Enter:  
+   - Preferred DNS: 192.168.1.10  
+   - Alternate DNS: leave blank.  
+- Click Save.  
+<img width="481" height="601" alt="image" src="https://github.com/user-attachments/assets/57dcb6e5-fe2b-4838-9f88-f9be86a172d0" />
+  
+5. Verify that the client can resolve `adlab.test` and `AD-DC01.adlab.test` using `nslookup`.
+<img width="413" height="280" alt="image" src="https://github.com/user-attachments/assets/cc42985f-3a44-4b84-a3c3-4c5945135472" />
+  
+
 6. Join the client to the `adlab.test` domain using an authorized domain account.
 7. Restart and sign in with a domain account.
 8. Verify the client domain membership and domain-controller connectivity.
