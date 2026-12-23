@@ -1,10 +1,10 @@
 # Active Directory Lab Setup Guide
 
-This guide documents the deployment of the Active Directory environment in Oracle VirtualBox. It records the configuration that has already been completed and identifies the remaining client setup milestone.
+This guide documents the deployment and verification of a small Active Directory lab in Oracle VirtualBox. It covers the Windows Server 2022 domain controller, the `adlab.test` forest, DNS configuration, and a Windows 11 Pro client joined to the domain. The instructions and values below reflect the completed lab configuration.
 
 ## 1. Lab architecture and prerequisites
 
-The lab uses a Windows Server 2022 virtual machine as the first domain controller for a new forest.
+The lab uses a Windows Server 2022 virtual machine as the first domain controller for a new forest. A pfSense virtual machine provides the gateway for the isolated lab network. The domain controller and Windows client connect to the same VirtualBox Internal Network as the pfSense LAN interface.
 
 | Component | Value |
 |---|---|
@@ -17,7 +17,7 @@ The lab uses a Windows Server 2022 virtual machine as the first domain controlle
 | Domain | `adlab.test` |
 | NetBIOS name | `ADLAB` |
 
-The server is connected to the lab network and uses the pfSense LAN gateway at `192.168.1.1`. The exact VirtualBox adapter mode should match the network design used by the rest of the lab.
+The server uses the pfSense LAN gateway at `192.168.1.1`. In this lab, the server and client adapters are attached to the same named VirtualBox **Internal Network** as the pfSense LAN adapter. The Internal Network name must match exactly across those adapters. Do not select NAT for the domain controller or client when following this topology, because a separate NAT network would not place them on the pfSense LAN.
 
 ## 2. Create the Windows Server virtual machine
 
@@ -29,7 +29,7 @@ The server is connected to the lab network and uses the pfSense LAN gateway at `
 <img width="633" height="136" alt="image" src="https://github.com/user-attachments/assets/ded1faa3-154a-4dd4-90e9-2257e9413e81" />
 <img width="626" height="259" alt="image" src="https://github.com/user-attachments/assets/89762959-e5cd-44ce-b6b9-f3ce7e604ef9" />
 
-4. Connect the VM to the intended lab network. In my case, it's an Internal Lan Network since I have it isolated from my home network. NAT will most likely be the preferred option.
+4. Connect the VM to the same VirtualBox **Internal Network** used by the pfSense LAN interface. This keeps the lab machines on the isolated lab segment while allowing pfSense to provide gateway services. Make sure the Internal Network name matches the one configured on pfSense. A separate NAT adapter is not the network design used in this lab.
 <img width="760" height="283" alt="image" src="https://github.com/user-attachments/assets/f812ed2a-9bfb-4dec-8469-904db73c28a7" />
 
 
@@ -58,7 +58,7 @@ The server was renamed to `AD-DC01`.
   
 ## 4. Configure a static IPv4 address
 
-A domain controller should use a stable IP address so clients can consistently locate its DNS and directory services.
+A domain controller should use a stable IP address so clients can consistently locate its DNS and directory services. Before assigning the address, confirm that it is not already in use and is excluded from the pfSense DHCP pool or reserved for the domain controller.
 
 | Setting | Value |
 |---|---|
@@ -114,14 +114,14 @@ Installing the AD DS role does not automatically make the server a domain contro
 4. Enter `adlab.test` as the root domain name.
 <img width="631" height="255" alt="image" src="https://github.com/user-attachments/assets/539a45bc-1b54-4d2d-8f58-64ec46db00ea" />
   
-6. On Domain Controller Options, leave **DNS Server** and **Global Catalog** enabled. Leave **Read Only Domain Controller (RODC)** disabled.
-7. Set and securely retain the Directory Services Restore Mode (DSRM) password. (This should be a different password from the admin account's password)
+5. On Domain Controller Options, leave **DNS Server** and **Global Catalog** enabled. Leave **Read Only Domain Controller (RODC)** disabled.
+6. Set and securely retain a strong Directory Services Restore Mode (DSRM) password. DSRM is a special recovery mode used for certain Active Directory maintenance and recovery operations. Use a separate password from the domain Administrator account and store it securely.
 <img width="634" height="345" alt="image" src="https://github.com/user-attachments/assets/77297b54-df68-48e1-9ce1-487013233fb6" />
   
-9. Review the DNS, NetBIOS, database, log, and SYSVOL pages. This lab retained the default NTDS database, log, and SYSVOL paths.
-10. Confirm the NetBIOS domain name is `ADLAB`.
-11. Review the prerequisite check and begin installation.
-12. Allow the server to restart after promotion.
+7. Review the DNS, NetBIOS, database, log, and SYSVOL pages. This lab retained the default NTDS database, log, and SYSVOL paths.
+8. Confirm the NetBIOS domain name is `ADLAB`.
+9. Review the prerequisite check and begin installation.
+10. Allow the server to restart after promotion.
 
 <!-- Screenshot: Deployment Configuration page with Add a new forest and adlab.test. -->
 <!-- Screenshot placeholder: ../images/setup/new-forest-configuration.png — New forest configuration. -->
@@ -163,7 +163,7 @@ Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.adlab.test
 
 The host lookup returned `192.168.1.10`, and the LDAP SRV lookup returned a service record identifying the domain controller.
 
-An `nslookup adlab.test 192.168.1.10` query also returned the domain answer after an initial timeout/unknown-server preamble. The lookup itself succeeded; no further troubleshooting was performed during this phase.
+`nslookup` may display `Server: Unknown` when the DNS server does not have a reverse (PTR) record for its own IP address. That message alone does not mean the forward lookup failed. Evaluate the returned answer and whether the query times out or returns an error. In this lab, the domain and domain-controller host lookups returned the expected DNS answer; the initial unknown-server preamble was not treated as a DNS failure.
 
 <!-- Screenshot: DNS Manager showing the adlab.test forward lookup zone. -->
 <!-- Screenshot: Resolve-DnsName host record result. -->
@@ -211,7 +211,7 @@ The following services were checked and reported as **Running**:
 
 ## 9. Configure and join a Windows client
 
-The domain controller is deployed and validated. This phase focuses on creating a Windows 11 Pro client VM on the same lab network.
+The domain controller is deployed and validated. The Windows 11 Pro client was created on the same lab network, configured to use the domain controller for DNS, joined to `adlab.test`, and verified with a domain sign-in.
 
 1. Create a Windows 11 Pro VM in VirtualBox.
 - Name the VM and attach the ISO file.  
@@ -228,11 +228,11 @@ The domain controller is deployed and validated. This phase focuses on creating 
 2. Connect it to the same lab network as `AD-DC01`.
 <img width="566" height="255" alt="image" src="https://github.com/user-attachments/assets/faab4e60-53ac-46a4-80f7-c797a1b50081" />
 
-3. Boot VM and go through initial installation wizard
-- Note: When this VM boots, **press any key** when prompted or else the VirtualBox skip the ISO file and give an error message.  
+3. Boot the VM and complete the initial Windows installation wizard.
+- Note: When the VM displays the prompt to boot from the installation ISO, press a key before the prompt expires. Otherwise, the VM may continue to the next boot device instead of starting Windows Setup.  
 <img width="1002" height="563" alt="image" src="https://github.com/user-attachments/assets/97bfdd2b-4911-4698-b544-086f588eafd9" />
 
-- Rename the device to `AD-CLINET01`
+- Rename the device to `AD-CLIENT01`
 <img width="909" height="667" alt="image" src="https://github.com/user-attachments/assets/f1039394-85e3-472d-ace7-93701f9ea54a" />
 
 - When asked **How would you like to set up this device?**, select **Set up for work or school**, then select **Next**.
@@ -241,7 +241,7 @@ The domain controller is deployed and validated. This phase focuses on creating 
 <img width="386" height="379" alt="image" src="https://github.com/user-attachments/assets/96dab6c6-3c9c-495f-9f61-f6b14a4bedfd" />
 
 
-4. Configure its DNS server as `192.168.1.10`.  
+4. Configure the client's DNS server as `192.168.1.10`. The client received its IPv4 address automatically from pfSense; its DNS setting was changed manually so Active Directory DNS records are queried through the domain controller. 
 On AD-CLIENT01:  
 - Open Settings → Network & Internet → Ethernet.  
 - Find DNS server assignment and click Edit.  
@@ -253,7 +253,7 @@ On AD-CLIENT01:
 - Click Save.  
 <img width="481" height="601" alt="image" src="https://github.com/user-attachments/assets/57dcb6e5-fe2b-4838-9f88-f9be86a172d0" />
   
-5. Verify that the client can resolve `adlab.test` and `AD-DC01.adlab.test` using `nslookup`.
+5. Verify client connectivity and DNS resolution before joining the domain. Run `ping 192.168.1.10` to check connectivity to the domain controller, then run `nslookup adlab.test` and `nslookup AD-DC01.adlab.test`. The expected host lookup result for `AD-DC01.adlab.test` is `192.168.1.10`. If `nslookup` displays `Server: Unknown` but returns the correct answer, that label alone is not a failure.
 <img width="413" height="280" alt="image" src="https://github.com/user-attachments/assets/cc42985f-3a44-4b84-a3c3-4c5945135472" />
   
 
@@ -264,28 +264,30 @@ On AD-CLIENT01:
   <img width="637" height="317" alt="image" src="https://github.com/user-attachments/assets/a0825a89-5295-4d98-a32a-0c119737b739" />
   
   - Click **Change**.
-  - Under *Member of*, Select **Domain**
+  - Under *Member of*, select **Domain**
   - Enter: `adlab.test`
   <img width="721" height="390" alt="image" src="https://github.com/user-attachments/assets/7c5aa726-0a23-44a7-85aa-7955784ab87c" />
   
   - Once Windows prompts you for credentials, use your administrator account: `ADLAB\Administrator`.
   <img width="443" height="351" alt="image" src="https://github.com/user-attachments/assets/dc4857e2-9aee-4ae1-9ee6-c131c44379a0" />
   
-7. Restart and sign in with a domain account.
+7. Restart the client and sign in with a domain account. At the sign-in screen, select **Other user** if necessary and enter `ADLAB\\Administrator`.
   - Click **Other User** and sign in with `ADLAB\Administrator`
 <img width="389" height="523" alt="image" src="https://github.com/user-attachments/assets/7d3cbb80-fc49-42ee-af00-ec12fa51165c" />
   
-8. Verify the client domain membership and domain-controller connectivity with the following commands:  
+8. Verify domain membership and the domain logon using Command Prompt. Run the following commands after signing in with the domain account:
 
 | Command | Expected Output | 
 | --- | --- |
 | `whoami` | adlab\administrator |
-| `%USERDOMAIN%` | ADLAB |
-| `%LOGONSERVER%` | \\\AD-DC01 |
+| `echo %USERDOMAIN%` | `ADLAB` |
+| `echo %LOGONSERVER%` | `\\\\AD-DC01` |
 
 <img width="391" height="167" alt="image" src="https://github.com/user-attachments/assets/cdf700d4-99bb-48b8-8f47-95ad7bc83607" />
 
 ## Completion status
+
+The setup and initial domain-join verification are complete. The checks below reflect the work performed in this lab.
 
 - [x] Windows Server 2022 installed
 - [x] Hostname configured as `AD-DC01`
@@ -294,4 +296,5 @@ On AD-CLIENT01:
 - [x] New forest `adlab.test` created
 - [x] DNS validated
 - [x] Domain controller health checks passed
-- [x] Windows 11 Pro client joined to the domain
+- [x] Windows 11 Pro client joined to `adlab.test`
+- [x] Domain sign-in verified on `AD-CLIENT01` using `whoami`, `echo %USERDOMAIN%`, and `echo %LOGONSERVER%`
