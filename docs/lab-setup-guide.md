@@ -180,7 +180,7 @@ The following checks were completed after promotion.
 |---|---|
 | `whoami` | `adlab\\Administrator` |
 | `echo %USERDOMAIN%` | `ADLAB` |
-| `echo %LOGONSERVER%` | `\\\\AD-DC01` |
+| `echo %LOGONSERVER%` | `\\AD-DC01` |
 | `Get-ADDomain` | DNS root `adlab.test`; NetBIOS `ADLAB`; Infrastructure Master `AD-DC01.adlab.test` |
 | `Get-ADForest` | Root domain `adlab.test` |
 | `net share` | `SYSVOL` and `NETLOGON` shares present |
