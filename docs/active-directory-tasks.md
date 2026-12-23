@@ -1,189 +1,234 @@
 # Active Directory Administration Tasks
 
-This guide will document common Active Directory tasks performed in the `adlab.test` lab. These exercises are intended to demonstrate practical account and directory administration skills.
+This guide documents practical Active Directory administration exercises performed in the \`adlab.test\` lab. The tasks are arranged in the order they should be completed: build the directory structure first, create users and groups within that structure, practice account administration, and then apply and verify Group Policy.
 
-> **Lab status:** The domain controller has been deployed and validated. The Windows client VM and domain join are still pending. Complete the client setup in the [Lab Setup Guide](./lab-setup-guide.md) before documenting client-side verification.
+> **Lab status:** The domain controller is deployed and validated. The Windows 11 Pro client, \`AD-CLIENT01\`, has joined \`adlab.test\`, and domain sign-in has been verified. The administration exercises in this guide are still pending until they are completed and documented.
 
 ## Lab details
 
 | Item | Value |
 |---|---|
-| Domain | `adlab.test` |
-| NetBIOS name | `ADLAB` |
-| Domain controller | `AD-DC01` |
-| DNS / DC address | `192.168.1.10` |
+| Domain | \`adlab.test\` |
+| NetBIOS name | \`ADLAB\` |
+| Domain controller | \`AD-DC01\` |
+| DNS / DC address | \`192.168.1.10\` |
+| Domain-joined client | \`AD-CLIENT01\` (\`192.168.1.103\`) |
 | Main administration tools | Active Directory Users and Computers, Group Policy Management |
 
-## 1. User account management
+Before starting, sign in to \`AD-DC01\` with an account that has the permissions required for the exercise. Use the domain-joined Windows client when a task specifically calls for client-side testing. These are isolated lab exercises; use test accounts and avoid applying experimental settings to systems outside the lab.
 
-### 1.1 Create a domain user
+## 1. Create the organizational unit structure
 
-1. Sign in with an account that has permission to create users.
-2. Open **Server Manager > Tools > Active Directory Users and Computers**.
-3. Expand the `adlab.test` domain and select the OU where the account should be created.
-4. Right-click the OU and select **New > User**.
-5. Enter the user's name and logon name.
-6. Set an initial lab password and choose the appropriate password options.
-7. Finish the wizard and confirm the account appears in the selected OU.
+Start by creating the OUs that will contain the lab's users, groups, and (where appropriate) computers. Establishing the structure first gives each object a clear location and makes it easier to target Group Policy later.
 
-<!-- Screenshot: New User wizard with example lab account details. -->
-<!-- Screenshot placeholder: ../images/tasks/create-domain-user.png — Create a domain user. -->
+### 1.1 Create an organizational unit
 
-### 1.2 Reset a user's password
-
-1. Open **Active Directory Users and Computers**.
-2. Locate the user account.
-3. Right-click the account and select **Reset Password**.
-4. Enter and confirm a new lab password.
-5. Select whether the user must change the password at next logon, as appropriate for the exercise.
-6. Confirm the reset operation.
-
-<!-- Screenshot: Reset Password dialog. -->
-<!-- Screenshot placeholder: ../images/tasks/reset-user-password.png — Reset a domain user's password. -->
-
-### 1.3 Unlock a user account
-
-1. Locate the locked user in **Active Directory Users and Computers**.
-2. Open the account's **Properties**.
-3. Select the **Account** tab.
-4. If the account is locked, select **Unlock account**.
-5. Apply the change and verify the account can authenticate in the lab.
-
-<!-- Screenshot: Account tab showing the Unlock account option. -->
-<!-- Screenshot placeholder: ../images/tasks/unlock-user-account.png — Unlock a user account. -->
-
-### 1.4 Disable and re-enable an account
-
-1. Locate the user account.
-2. Right-click it and select **Disable Account**.
-3. Confirm the account is disabled.
-4. To restore access for the exercise, right-click the account and select **Enable Account**.
-
-<!-- Screenshot: Context menu showing Disable Account / Enable Account. -->
-<!-- Screenshot placeholder: ../images/tasks/disable-enable-user.png — Disable or enable a user account. -->
-
-### 1.5 Configure user logon hours
-
-1. Open the user's **Properties** in Active Directory Users and Computers.
-2. Select the **Account** tab.
-3. Select **Logon Hours**.
-4. Choose the allowed and denied time blocks for the lab exercise.
-5. Apply the configuration and document the selected schedule.
-6. Verify the setting in the account properties.
-
-<!-- Screenshot: Logon Hours schedule with the lab's test schedule. -->
-<!-- Screenshot placeholder: ../images/tasks/configure-logon-hours.png — Configure user logon hours. -->
-
-## 2. Group management
-
-### 2.1 Create a security group
-
-1. Open the OU where the group should be stored.
-2. Right-click and select **New > Group**.
-3. Enter a descriptive group name.
-4. Select the appropriate group scope and group type. For a typical domain resource-permission exercise, use a Global security group unless the lab scenario requires otherwise.
-5. Create the group and verify it appears in the OU.
-
-<!-- Screenshot: New Group dialog showing the group name, scope, and type. -->
-<!-- Screenshot placeholder: ../images/tasks/create-security-group.png — Create a security group. -->
-
-### 2.2 Add and remove group members
-
-1. Open the group's **Properties**.
-2. Select the **Members** tab.
-3. Select **Add** and enter the user or group name.
-4. Use **Check Names** to validate the selection, then apply the change.
-5. To remove a member, select the member in the list and choose **Remove**.
-6. Verify the final membership list.
-
-<!-- Screenshot: Group Properties > Members showing lab users. -->
-<!-- Screenshot placeholder: ../images/tasks/manage-group-membership.png — Manage group membership. -->
-
-## 3. Organizational unit management
-
-### 3.1 Create an organizational unit
-
-1. Open **Active Directory Users and Computers**.
-2. Right-click the domain or parent OU where the new OU should be created.
-3. Select **New > Organizational Unit**.
-4. Enter a descriptive name.
-5. Leave accidental-deletion protection enabled unless the exercise specifically requires changing it.
-6. Create the OU and verify it appears in the directory tree.
+1. On \`AD-DC01\`, open **Server Manager > Tools > Active Directory Users and Computers**.
+2. Expand the \`adlab.test\` domain.
+3. Right-click the domain or the parent OU where the new OU should be created.
+4. Select **New > Organizational Unit**.
+5. Enter a descriptive name that reflects the OU's purpose.
+6. Leave **Protect container from accidental deletion** enabled.
+7. Select **OK** and verify that the OU appears in the directory tree.
 
 <!-- Screenshot: New Organizational Unit dialog. -->
 <!-- Screenshot placeholder: ../images/tasks/create-organizational-unit.png — Create an organizational unit. -->
 
-### 3.2 Organize directory objects
+### 1.2 Plan the OU structure
 
-1. Identify the users and groups that belong in the new OU.
-2. Move the appropriate objects into the OU using **Move** from the context menu, or drag them into the destination OU.
-3. Confirm the objects appear in the intended location.
-4. Document the OU structure and the reason for the organization.
+For this introductory lab, keep the structure small and understandable. For example, you could create separate OUs for lab users, groups, and workstations. Only create OUs that have a clear purpose in the exercises.
+
+Record what each OU is intended to contain. Remember that OUs are directory containers used to organize objects and apply or delegate administration; they are not security groups and do not directly grant resource permissions.
+
+## 2. Create domain user accounts
+
+Once the destination OU exists, create test user accounts directly in the appropriate OU. Use fictional lab identities rather than real personal information.
+
+### 2.1 Create a domain user
+
+1. Open **Active Directory Users and Computers** on \`AD-DC01\`.
+2. Expand \`adlab.test\` and select the OU where the test account belongs.
+3. Right-click the OU and select **New > User**.
+4. Enter a fictional user's name and a suitable logon name.
+5. Select **Next**, set a unique lab password, and choose the appropriate account options for the exercise.
+6. Finish the wizard.
+7. Confirm that the account appears in the intended OU.
+
+For a first-sign-in exercise, you can select **User must change password at next logon**. Keep track of which test account is used for each later exercise.
+
+<!-- Screenshot: New User wizard with example lab account details. -->
+<!-- Screenshot placeholder: ../images/tasks/create-domain-user.png — Create a domain user. -->
+
+## 3. Create and manage security groups
+
+Create groups after the OU structure is in place and the test users exist. In practice, group membership is commonly used to organize access rather than assigning permissions to individual users one by one.
+
+### 3.1 Create a security group
+
+1. In **Active Directory Users and Computers**, open the OU intended to contain lab groups.
+2. Right-click the OU and select **New > Group**.
+3. Enter a descriptive group name.
+4. Select the appropriate group scope and group type.
+5. For a typical domain resource-permission exercise, a **Global** scope and **Security** group type are a suitable starting point unless the scenario calls for something different.
+6. Select **OK** and verify that the group appears in the OU.
+
+<!-- Screenshot: New Group dialog showing the group name, scope, and type. -->
+<!-- Screenshot placeholder: ../images/tasks/create-security-group.png — Create a security group. -->
+
+### 3.2 Add and remove group members
+
+1. Open the group's **Properties**.
+2. Select the **Members** tab.
+3. Select **Add** and enter the name of the test user or group.
+4. Select **Check Names** to validate the selection, then apply the change.
+5. To remove a member, select the member in the list and choose **Remove**.
+6. Verify the final membership list.
+
+Use test accounts and document why each member belongs in the group.
+
+<!-- Screenshot: Group Properties > Members showing lab users. -->
+<!-- Screenshot placeholder: ../images/tasks/manage-group-membership.png — Manage group membership. -->
+
+## 4. Organize directory objects
+
+With the OUs, users, and groups created, place any existing objects in their intended locations. When creating new users and groups, prefer selecting the correct destination OU in the creation wizard rather than creating everything in the default containers and moving it afterward.
+
+### 4.1 Move existing objects into OUs
+
+1. In **Active Directory Users and Computers**, locate the existing user or group.
+2. Right-click the object and select **Move**.
+3. Select the destination OU and confirm.
+4. Verify that the object appears in the intended OU.
+5. Review the directory tree and record the purpose of the resulting structure.
+
+Do not move built-in accounts or system-managed objects as part of this introductory exercise.
 
 <!-- Screenshot: Active Directory Users and Computers showing the completed OU structure. -->
 <!-- Screenshot placeholder: ../images/tasks/organize-directory-objects.png — Organize Active Directory objects. -->
 
-## 4. Group Policy management
+## 5. Perform user account administration
 
-### 4.1 Create and link a Group Policy Object
+These exercises simulate common help desk tasks. Use the test user created earlier, and verify the account state after each change.
 
-1. Open **Server Manager > Tools > Group Policy Management**.
-2. Expand the forest and domain.
-3. Right-click the OU that should receive the policy.
+### 5.1 Reset a user's password
+
+1. Open **Active Directory Users and Computers**.
+2. Locate the test user account.
+3. Right-click the account and select **Reset Password**.
+4. Enter and confirm a new lab password.
+5. Select whether the user must change the password at next logon, as appropriate for the exercise.
+6. Confirm the reset operation.
+7. If appropriate, test the user's next sign-in from \`AD-CLIENT01\`.
+
+<!-- Screenshot: Reset Password dialog. -->
+<!-- Screenshot placeholder: ../images/tasks/reset-user-password.png — Reset a domain user's password. -->
+
+### 5.2 Unlock a user account
+
+This exercise requires a test account to be locked. Do not intentionally lock out the domain Administrator account.
+
+1. Locate the locked test user in **Active Directory Users and Computers**.
+2. Open the account's **Properties**.
+3. Select the **Account** tab.
+4. If the account is locked, select **Unlock account**.
+5. Apply the change.
+6. Verify that the account is no longer locked and can sign in when appropriate.
+
+<!-- Screenshot: Account tab showing the Unlock account option. -->
+<!-- Screenshot placeholder: ../images/tasks/unlock-user-account.png — Unlock a user account. -->
+
+### 5.3 Disable and re-enable an account
+
+1. Locate the test user account.
+2. Right-click it and select **Disable Account**.
+3. Confirm that the account is disabled.
+4. For the exercise, right-click the account and select **Enable Account**.
+5. Verify the account is enabled again.
+
+<!-- Screenshot: Context menu showing Disable Account / Enable Account. -->
+<!-- Screenshot placeholder: ../images/tasks/disable-enable-user.png — Disable or enable a user account. -->
+
+### 5.4 Configure user logon hours
+
+1. Open the test user's **Properties** in Active Directory Users and Computers.
+2. Select the **Account** tab.
+3. Select **Logon Hours**.
+4. Choose a limited test schedule for the lab.
+5. Apply the configuration and document the selected schedule.
+6. Reopen the setting to verify that the schedule was saved.
+
+Treat this as a configuration exercise. Do not use a restrictive schedule on an account needed for normal lab administration.
+
+<!-- Screenshot: Logon Hours schedule with the lab's test schedule. -->
+<!-- Screenshot placeholder: ../images/tasks/configure-logon-hours.png — Configure user logon hours. -->
+
+## 6. Configure Group Policy
+
+Group Policy settings should be linked where they are intended to apply. A policy linked to an OU can target the users or computers in that OU, while domain account password and account lockout policies normally belong in a GPO linked at the domain level. For more specialized password requirements, a fine-grained password policy may be appropriate.
+
+### 6.1 Create and link a Group Policy Object
+
+1. On \`AD-DC01\`, open **Server Manager > Tools > Group Policy Management**.
+2. Expand **Forest > Domains > adlab.test**.
+3. Right-click the OU that should receive the test policy.
 4. Select **Create a GPO in this domain, and Link it here**.
-5. Give the GPO a descriptive name.
-6. Right-click the new GPO and select **Edit** to configure the required setting.
-7. Keep the policy scoped to the intended test OU.
+5. Give the GPO a descriptive name that identifies its purpose.
+6. Right-click the new GPO and select **Edit**.
+7. Configure only the setting required for the exercise, and keep the policy scoped to the intended test OU.
+
+For the domain password and account lockout policy exercises below, create or edit the selected policy at the domain level rather than linking it only to a child OU.
 
 <!-- Screenshot: Group Policy Management showing a newly created and linked GPO. -->
 <!-- Screenshot placeholder: ../images/tasks/create-link-gpo.png — Create and link a GPO. -->
 
-### 4.2 Configure a domain password policy
+### 6.2 Configure a domain password policy
 
-Password policy settings for the domain account policy are normally configured in a GPO linked at the domain level (commonly the Default Domain Policy), or through a properly designed fine-grained password policy. For this introductory lab:
+For this introductory lab, use a controlled test policy and document the settings selected.
 
 1. Open **Group Policy Management**.
-2. Edit the domain-level policy selected for the exercise.
+2. Edit the domain-level GPO selected for the exercise (commonly the **Default Domain Policy** in a small lab).
 3. Navigate to **Computer Configuration > Policies > Windows Settings > Security Settings > Account Policies > Password Policy**.
-4. Review the available settings and configure a documented test policy.
+4. Review the available settings and configure the intended lab values.
 5. Avoid weakening settings on any real environment; use only test accounts in this isolated lab.
-6. On the client, refresh policy and verify the resulting behavior.
+6. Apply the policy and later verify the resulting settings and behavior.
 
 <!-- Screenshot: Group Policy Editor showing Password Policy settings. -->
 <!-- Screenshot placeholder: ../images/tasks/configure-password-policy.png — Configure password policy. -->
 
-### 4.3 Configure account lockout policy
+### 6.3 Configure account lockout policy
 
-1. Edit the intended domain-level policy.
+1. In **Group Policy Management**, edit the intended domain-level GPO.
 2. Navigate to **Computer Configuration > Policies > Windows Settings > Security Settings > Account Policies > Account Lockout Policy**.
-3. Review the lockout threshold, duration, and reset counter settings.
+3. Review the lockout threshold, lockout duration, and reset counter settings.
 4. Configure a controlled test policy for the lab.
-5. Apply policy and verify the setting on the client.
+5. Apply the policy and verify the resulting settings on the domain client.
+6. Use only a dedicated test account when validating lockout behavior.
 
 <!-- Screenshot: Group Policy Editor showing Account Lockout Policy. -->
 <!-- Screenshot placeholder: ../images/tasks/configure-account-lockout.png — Configure account lockout policy. -->
 
-### 4.4 Configure a desktop policy
+### 6.4 Configure a desktop policy
 
 1. Create or edit a GPO linked to a dedicated test OU.
-2. Navigate to the appropriate **User Configuration** or **Computer Configuration** policy path.
+2. Navigate to the appropriate **User Configuration** or **Computer Configuration** policy path for the selected setting.
 3. Configure one desktop-related restriction for the test scenario.
-4. Close the editor and confirm the GPO is linked to the intended OU.
+4. Confirm that the GPO is linked to the intended OU and that the test user or computer is in scope.
 5. Refresh Group Policy on the client and verify the setting.
 
 <!-- Screenshot: Group Policy Editor showing the selected desktop policy. -->
 <!-- Screenshot placeholder: ../images/tasks/configure-desktop-policy.png — Configure a desktop policy. -->
 
-## 5. Verify Group Policy on the client
+## 7. Verify Group Policy on the client
 
-After the Windows client is joined to the domain and placed in the appropriate OU:
+Complete this section after creating and linking at least one test GPO. The user or computer being tested must be in the OU targeted by that policy.
 
-1. Sign in to the client with a domain account.
+1. Sign in to \`AD-CLIENT01\` with the relevant domain account.
 2. Open Command Prompt.
-3. Run `gpupdate /force` to request a policy refresh.
-4. Run `gpresult /r` to review the applied Group Policy Objects.
-5. If needed, generate a detailed report with `gpresult /h gp-report.html`.
+3. Run \`gpupdate /force\` to request a policy refresh.
+4. Run \`gpresult /r\` to review the applied Group Policy Objects.
+5. If needed, generate a detailed report with \`gpresult /h gp-report.html\`.
 6. Compare the applied policies with the GPO links and security filtering configured in Group Policy Management.
+7. If a policy is missing, confirm the OU location, whether the policy is linked and enabled, and whether security filtering permits the account or computer.
 
 <!-- Screenshot: gpupdate /force completing successfully on the client. -->
 <!-- Screenshot placeholder: ../images/tasks/gpupdate-client.png — Refresh Group Policy. -->
@@ -191,7 +236,7 @@ After the Windows client is joined to the domain and placed in the appropriate O
 <!-- Screenshot: gpresult /r showing the expected GPOs. -->
 <!-- Screenshot placeholder: ../images/tasks/gpresult-client.png — Verify applied Group Policy. -->
 
-## 6. Troubleshooting notes
+## 8. Troubleshooting notes
 
 Use this section to record issues encountered during the lab, the evidence collected, the corrective action, and the final verification. Do not record a troubleshooting procedure as completed unless it was actually tested.
 
@@ -203,6 +248,7 @@ Suggested cases to document:
 - Group Policy not applying to the expected user or computer
 
 For each case, include:
+
 - **Symptom:** What failed or appeared incorrect?
 - **Checks:** What commands, logs, or console views were reviewed?
 - **Cause:** What was determined to be the cause?
@@ -213,15 +259,20 @@ For each case, include:
 
 ## Documentation checklist
 
-- [ ] Create a test domain user
+Complete each item as you perform and verify it. Capture evidence where it adds value, and do not mark an item complete based only on following the instructions.
+
+- [ ] Create an organizational unit structure
+- [ ] Create a test domain user in the intended OU
+- [ ] Create a security group
+- [ ] Add and remove group members
+- [ ] Move existing directory objects into the intended OUs
 - [ ] Reset a user's password
-- [ ] Unlock a user account
+- [ ] Unlock a test user account
 - [ ] Disable and re-enable a user account
 - [ ] Configure user logon hours
-- [ ] Create a security group
-- [ ] Manage group membership
-- [ ] Create and organize OUs
 - [ ] Create and link a GPO
-- [ ] Configure password and account lockout policies
+- [ ] Configure a domain password policy
+- [ ] Configure an account lockout policy
 - [ ] Configure a desktop policy
 - [ ] Verify applied policies from the Windows client
+- [ ] Document a troubleshooting scenario
