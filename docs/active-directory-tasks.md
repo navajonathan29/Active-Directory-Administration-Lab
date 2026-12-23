@@ -1,21 +1,21 @@
 # Active Directory Administration Tasks
 
-This guide documents practical Active Directory administration exercises performed in the \`adlab.test\` lab. The tasks are arranged in the order they should be completed: build the directory structure first, create users and groups within that structure, practice account administration, and then apply and verify Group Policy.
+This guide documents practical Active Directory administration exercises performed in the `adlab.test` lab. The tasks are arranged in the order they should be completed: build the directory structure first, create users and groups within that structure, practice account administration, and then apply and verify Group Policy.
 
-> **Lab status:** The domain controller is deployed and validated. The Windows 11 Pro client, \`AD-CLIENT01\`, has joined \`adlab.test\`, and domain sign-in has been verified. The administration exercises in this guide are still pending until they are completed and documented.
+> **Lab status:** The domain controller is deployed and validated. The Windows 11 Pro client, `AD-CLIENT01`, has joined `adlab.test`, and domain sign-in has been verified. The administration exercises in this guide are still pending until they are completed and documented.
 
 ## Lab details
 
 | Item | Value |
 |---|---|
-| Domain | \`adlab.test\` |
-| NetBIOS name | \`ADLAB\` |
-| Domain controller | \`AD-DC01\` |
-| DNS / DC address | \`192.168.1.10\` |
-| Domain-joined client | \`AD-CLIENT01\` (\`192.168.1.103\`) |
+| Domain | `adlab.test` |
+| NetBIOS name | `ADLAB` |
+| Domain controller | `AD-DC01` |
+| DNS / DC address | `192.168.1.10` |
+| Domain-joined client | `AD-CLIENT01` (`192.168.1.103`) |
 | Main administration tools | Active Directory Users and Computers, Group Policy Management |
 
-Before starting, sign in to \`AD-DC01\` with an account that has the permissions required for the exercise. Use the domain-joined Windows client when a task specifically calls for client-side testing. These are isolated lab exercises; use test accounts and avoid applying experimental settings to systems outside the lab.
+Before starting, sign in to `AD-DC01` with an account that has the permissions required for the exercise. Use the domain-joined Windows client when a task specifically calls for client-side testing. These are isolated lab exercises; use test accounts and avoid applying experimental settings to systems outside the lab.
 
 ## 1. Create the organizational unit structure
 
@@ -23,8 +23,8 @@ Start by creating the OUs that will contain the lab's users, groups, and (where 
 
 ### 1.1 Create an organizational unit
 
-1. On \`AD-DC01\`, open **Server Manager > Tools > Active Directory Users and Computers**.
-2. Expand the \`adlab.test\` domain.
+1. On `AD-DC01`, open **Server Manager > Tools > Active Directory Users and Computers**.
+2. Expand the `adlab.test` domain.
 3. Right-click the domain or the parent OU where the new OU should be created.
 4. Select **New > Organizational Unit**.
 5. Enter a descriptive name that reflects the OU's purpose.
@@ -46,8 +46,8 @@ Once the destination OU exists, create test user accounts directly in the approp
 
 ### 2.1 Create a domain user
 
-1. Open **Active Directory Users and Computers** on \`AD-DC01\`.
-2. Expand \`adlab.test\` and select the OU where the test account belongs.
+1. Open **Active Directory Users and Computers** on `AD-DC01`.
+2. Expand `adlab.test` and select the OU where the test account belongs.
 3. Right-click the OU and select **New > User**.
 4. Enter a fictional user's name and a suitable logon name.
 5. Select **Next**, set a unique lab password, and choose the appropriate account options for the exercise.
@@ -118,7 +118,7 @@ These exercises simulate common help desk tasks. Use the test user created earli
 4. Enter and confirm a new lab password.
 5. Select whether the user must change the password at next logon, as appropriate for the exercise.
 6. Confirm the reset operation.
-7. If appropriate, test the user's next sign-in from \`AD-CLIENT01\`.
+7. If appropriate, test the user's next sign-in from `AD-CLIENT01`.
 
 <!-- Screenshot: Reset Password dialog. -->
 <!-- Screenshot placeholder: ../images/tasks/reset-user-password.png — Reset a domain user's password. -->
@@ -168,7 +168,7 @@ Group Policy settings should be linked where they are intended to apply. A polic
 
 ### 6.1 Create and link a Group Policy Object
 
-1. On \`AD-DC01\`, open **Server Manager > Tools > Group Policy Management**.
+1. On `AD-DC01`, open **Server Manager > Tools > Group Policy Management**.
 2. Expand **Forest > Domains > adlab.test**.
 3. Right-click the OU that should receive the test policy.
 4. Select **Create a GPO in this domain, and Link it here**.
@@ -222,11 +222,11 @@ For this introductory lab, use a controlled test policy and document the setting
 
 Complete this section after creating and linking at least one test GPO. The user or computer being tested must be in the OU targeted by that policy.
 
-1. Sign in to \`AD-CLIENT01\` with the relevant domain account.
+1. Sign in to `AD-CLIENT01` with the relevant domain account.
 2. Open Command Prompt.
-3. Run \`gpupdate /force\` to request a policy refresh.
-4. Run \`gpresult /r\` to review the applied Group Policy Objects.
-5. If needed, generate a detailed report with \`gpresult /h gp-report.html\`.
+3. Run `gpupdate /force` to request a policy refresh.
+4. Run `gpresult /r` to review the applied Group Policy Objects.
+5. If needed, generate a detailed report with `gpresult /h gp-report.html`.
 6. Compare the applied policies with the GPO links and security filtering configured in Group Policy Management.
 7. If a policy is missing, confirm the OU location, whether the policy is linked and enabled, and whether security filtering permits the account or computer.
 
