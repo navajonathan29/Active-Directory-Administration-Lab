@@ -59,8 +59,8 @@ Procedures are marked as exercises to complete and document as the lab progresse
 - [x] AD DS role installed
 - [x] New forest `adlab.test` created
 - [x] DNS and domain-controller health checks completed
-- [ ] Windows 11 Pro client VM configured
-- [ ] Client joined to `adlab.test`
+- [x] Windows 11 Pro client VM configured
+- [x] Client joined to `adlab.test`
 - [ ] Administration exercises completed and documented
 
 ## Notes
