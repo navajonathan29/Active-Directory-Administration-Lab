@@ -89,13 +89,14 @@ Create groups after the OU structure is in place and the test users exist. In pr
 2. Select the **Members** tab.
 3. Select **Add** and enter the name of the test user or group.
 4. Select **Check Names** to validate the selection, then apply the change.
+<img width="443" height="248" alt="image" src="https://github.com/user-attachments/assets/58afd3a9-9421-418c-8ee8-0ab485d64f27" />
+  
 5. To remove a member, select the member in the list and choose **Remove**.
 6. Verify the final membership list.
+<img width="321" height="132" alt="image" src="https://github.com/user-attachments/assets/ec81fe8b-0ab5-441c-bea8-edaa5adee563" />
+
 
 Use test accounts and document why each member belongs in the group.
-
-<!-- Screenshot: Group Properties > Members showing lab users. -->
-<!-- Screenshot placeholder: ../images/tasks/manage-group-membership.png — Manage group membership. -->
 
 ## 4. Organize directory objects
 
