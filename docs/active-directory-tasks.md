@@ -298,12 +298,12 @@ For each case, include:
 
 Complete each item as you perform and verify it. Capture evidence where it adds value, and do not mark an item complete based only on following the instructions.
 
-- [ ] Create an organizational unit structure
-- [ ] Create a test domain user in the intended OU
-- [ ] Create a security group
-- [ ] Add and remove group members
-- [ ] Move existing directory objects into the intended OUs
-- [ ] Reset a user's password
+- [x] Create an organizational unit structure
+- [x] Create a test domain user in the intended OU
+- [x] Create a security group
+- [x] Add and remove group members
+- [x] Move existing directory objects into the intended OUs
+- [x] Reset a user's password
 - [ ] Unlock a test user account
 - [ ] Disable and re-enable a user account
 - [ ] Configure user logon hours
