@@ -2,6 +2,18 @@
 
 This guide documents the deployment and verification of a small Active Directory lab in Oracle VirtualBox. It covers the Windows Server 2022 domain controller, the `adlab.test` forest, DNS configuration, and a Windows 11 Pro client joined to the domain. The instructions and values below reflect the completed lab configuration.
 
+## Table of Contents  
+ - [1. Lab architecture and prerequisites](#1-lab-architecture-and-prerequisites)
+ - [2. Create the Windows Server virtual machine](#2-create-the-windows-server-virtual-machine)
+ - [3. Configure the server name](#3-configure-the-server-name)
+ - [4. Configure a static IPv4 address](#4-configure-a-static-ipv4-address)
+ - [5. Install Active Directory Domain Services](#5-install-active-directory-domain-services)
+ - [6. Promote the server and create a new forest](#6-promote-the-server-and-create-a-new-forest)
+ - [7. Validate DNS](#7-validate-dns)
+ - [8. Verify the domain controller](#8-verify-the-domain-controller)
+ - [9. Configure and join a Windows client](#9-configure-and-join-a-windows-client)
+ - [Completion status](#completion-status)
+
 ## 1. Lab architecture and prerequisites
 
 The lab uses a Windows Server 2022 virtual machine as the first domain controller for a new forest. A pfSense virtual machine provides the gateway for the isolated lab network. The domain controller and Windows client connect to the same VirtualBox Internal Network as the pfSense LAN interface.
