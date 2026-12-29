@@ -4,6 +4,34 @@ This guide documents practical Active Directory administration exercises perform
 
 > **Lab status:** The domain controller is deployed and validated. The Windows 11 Pro client, `AD-CLIENT01`, has joined `adlab.test`, and domain sign-in has been verified. The administration exercises in this guide are still pending until they are completed and documented.
 
+## Table of Contents  
+ - [Lab details](#lab-details)
+ - [1. Create the organizational unit structure](#1-create-the-organizational-unit-structure)
+   - [1.1 Create an organizational unit](#11-create-an-organizational-unit)
+   - [1.2 Plan the OU structure](#12-plan-the-ou-structure)
+ - [2. Create domain user accounts](#2-create-domain-user-accounts)
+   - [2.1 Create a domain user](#21-create-a-domain-user)
+ - [3. Create and manage security groups](#3-create-and-manage-security-groups)
+   - [3.1 Create a security group](#31-create-a-security-group)
+   - [3.2 Add and remove group members](#32-add-and-remove-group-members)
+ - [4. Organize directory objects](#4-organize-directory-objects)
+   - [4.1 Move existing objects into OUs](#41-move-existing-objects-into-ous)
+ - [5. Perform user account administration](#5-perform-user-account-administration)
+   - [5.1 Reset a user's password](#51-reset-a-users-password)
+   - [5.2 Unlock a user account](#52-unlock-a-user-account)
+   - [5.3 Disable and re-enable an account](#53-disable-and-re-enable-an-account)
+   - [5.4 Configure user logon hours](#54-configure-user-logon-hours)
+ - [6. Configure Group Policy](#6-configure-group-policy)
+   - [6.1 Create and link a Group Policy Object](#61-create-and-link-a-group-policy-object)
+   - [6.2 Configure a domain password policy](#62-configure-a-domain-password-policy)
+   - [6.3 Configure account lockout policy](#63-configure-account-lockout-policy)
+   - [6.4 Configure a desktop policy](#64-configure-a-desktop-policy)
+ - [7. Verify Group Policy on the client](#7-verify-group-policy-on-the-client)
+ - [8. Troubleshooting notes](#8-troubleshooting-notes)
+ - [Documentation checklist](#documentation-checklist)
+
+
+
 ## Lab details
 
 | Item | Value |
