@@ -107,13 +107,12 @@ With the OUs, users, and groups created, place any existing objects in their int
 1. In **Active Directory Users and Computers**, locate the existing user or group.
 2. Right-click the object and select **Move**.
 3. Select the destination OU and confirm.
+<img width="312" height="326" alt="image" src="https://github.com/user-attachments/assets/64eac7b8-57a7-4f14-a542-943419f9cebd" />
+  
 4. Verify that the object appears in the intended OU.
+<img width="369" height="145" alt="image" src="https://github.com/user-attachments/assets/318b5d6e-5525-46a4-ac3d-845dc7a89989" />
+
 5. Review the directory tree and record the purpose of the resulting structure.
-
-Do not move built-in accounts or system-managed objects as part of this introductory exercise.
-
-<!-- Screenshot: Active Directory Users and Computers showing the completed OU structure. -->
-<!-- Screenshot placeholder: ../images/tasks/organize-directory-objects.png — Organize Active Directory objects. -->
 
 ## 5. Perform user account administration
 
@@ -124,13 +123,14 @@ These exercises simulate common help desk tasks. Use the test user created earli
 1. Open **Active Directory Users and Computers**.
 2. Locate the test user account.
 3. Right-click the account and select **Reset Password**.
+<img width="372" height="123" alt="image" src="https://github.com/user-attachments/assets/ed2fbfc0-b7ad-4f4a-b8e9-99bf4e349798" />
+  
 4. Enter and confirm a new lab password.
+<img width="372" height="254" alt="image" src="https://github.com/user-attachments/assets/0adc53fe-9414-4d73-a7c8-905aebc39730" />
+  
 5. Select whether the user must change the password at next logon, as appropriate for the exercise.
 6. Confirm the reset operation.
 7. If appropriate, test the user's next sign-in from `AD-CLIENT01`.
-
-<!-- Screenshot: Reset Password dialog. -->
-<!-- Screenshot placeholder: ../images/tasks/reset-user-password.png — Reset a domain user's password. -->
 
 ### 5.2 Unlock a user account
 
