@@ -179,25 +179,30 @@ This exercise requires a test account to be locked. Do not intentionally lock ou
 1. Locate the test user account.
 2. Right-click it and select **Disable Account**.
 3. Confirm that the account is disabled.
-4. For the exercise, right-click the account and select **Enable Account**.
-5. Verify the account is enabled again.
-
-<!-- Screenshot: Context menu showing Disable Account / Enable Account. -->
-<!-- Screenshot placeholder: ../images/tasks/disable-enable-user.png — Disable or enable a user account. -->
+<img width="277" height="151" alt="image" src="https://github.com/user-attachments/assets/4a21b271-7269-4685-bef3-49c7636d1c21" />
+  
+5. For the exercise, right-click the account and select **Enable Account**.
+6. Verify the account is enabled again.
+<img width="275" height="148" alt="image" src="https://github.com/user-attachments/assets/119d79cc-2fe5-4362-af6f-a2961b238d6f" />
+  
 
 ### 5.4 Configure user logon hours
 
 1. Open the test user's **Properties** in Active Directory Users and Computers.
 2. Select the **Account** tab.
 3. Select **Logon Hours**.
+<img width="227" height="236" alt="image" src="https://github.com/user-attachments/assets/3a58970d-c54c-4d10-bd21-ecf8a7ab60e9" />
+  
 4. Choose a limited test schedule for the lab.
-5. Apply the configuration and document the selected schedule.
+   - I chose to simulate a real-world work environment with a Mon-Fri, 8AM-5PM schedule.  
+<img width="462" height="300" alt="image" src="https://github.com/user-attachments/assets/cbe6a6eb-54cb-42c3-9ee2-8a6fa0583073" />
+  
+5. **Apply** the configuration and document the selected schedule.
 6. Reopen the setting to verify that the schedule was saved.
+<img width="506" height="440" alt="image" src="https://github.com/user-attachments/assets/675c4d47-a9f2-48e0-b73d-77bbf16eb4ea" />
+  
 
 Treat this as a configuration exercise. Do not use a restrictive schedule on an account needed for normal lab administration.
-
-<!-- Screenshot: Logon Hours schedule with the lab's test schedule. -->
-<!-- Screenshot placeholder: ../images/tasks/configure-logon-hours.png — Configure user logon hours. -->
 
 ## 6. Configure Group Policy
 
