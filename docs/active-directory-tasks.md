@@ -160,8 +160,8 @@ These exercises simulate common help desk tasks. Use the test user created earli
 6. Confirm the reset operation.
 7. If appropriate, test the user's next sign-in from `AD-CLIENT01`.
 
-### 5.2 Unlock a user account
-
+### 5.2 Unlock a user account   
+<!-- need to complete -->
 This exercise requires a test account to be locked. Do not intentionally lock out the domain Administrator account.
 
 1. Locate the locked test user in **Active Directory Users and Computers**.
