@@ -310,8 +310,8 @@ Complete each item as you perform and verify it. Capture evidence where it adds 
 - [x] Move existing directory objects into the intended OUs
 - [x] Reset a user's password
 - [ ] Unlock a test user account
-- [ ] Disable and re-enable a user account
-- [ ] Configure user logon hours
+- [x] Disable and re-enable a user account
+- [x] Configure user logon hours
 - [ ] Create and link a GPO
 - [ ] Configure a domain password policy
 - [ ] Configure an account lockout policy
