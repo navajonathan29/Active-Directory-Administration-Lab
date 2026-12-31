@@ -215,13 +215,48 @@ Group Policy settings should be linked where they are intended to apply. A polic
 3. Right-click the OU that should receive the test policy.
 4. Select **Create a GPO in this domain, and Link it here**.
 5. Give the GPO a descriptive name that identifies its purpose.
+<img width="392" height="228" alt="image" src="https://github.com/user-attachments/assets/d49f3757-f990-4afc-ab87-771f3ec75cd1" />
+  
 6. Right-click the new GPO and select **Edit**.
 7. Configure only the setting required for the exercise, and keep the policy scoped to the intended test OU.
+   - For this exercise, I will enable the "Prevent changing desktop background" policy on the `GPO_Lab_User_Settings` linked to the `Lab_Users` OU.
+<img width="468" height="58" alt="image" src="https://github.com/user-attachments/assets/aa8067cd-800d-432f-b2eb-bc2c2605412d" />
+  
+8. On `AD-CLIENT01`, verify the GPO.
+    - Sign in using the domain account ADLAB\jdoe.
+    - Open Command Prompt.
+    - Run: `gpupdate /force`
+<!-- screenshot of `gpupdate /force` result -->
+<img width="456" height="104" alt="image" src="https://github.com/user-attachments/assets/9fe675fb-8f8e-4b71-8a72-cd89e82d160f" />
+  
+   - Run: `gpresult /r`
+   - Under USER SETTINGS -> Applied Group Policy Objects, `GPO_Lab_User_Settings` should be there.
+<!-- screenshot of USER SETTINGS -> Applied Group Policy Objects, `GPO_Lab_User_Settings` -->
+<img width="272" height="71" alt="image" src="https://github.com/user-attachments/assets/21dea74d-729f-41dc-b071-aecd9997e7d4" />
+
+9. Verify Policy Behavior.
+  
+   Because we are using an unactivated ISO of Windows 11 pro, we cannot change the background regardless if there was a GPO or not.
+     
+   Option 1 is how we would test it in a real-world environment.  
+   Option 2 is how we are going to test it in our environment.  
+  - **Option 1:**
+    - Open Settings.
+    - Navigate to Personalization -> Background
+    - Check whether Windows prevents you from changing the desktop background
+  - **Option 2:**
+    - Press `Win + R`
+    - Enter `regedit` and press Enter
+    - Navigate to: `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Policies\ActiveDesktop`
+    - Current settings should appear:
+      - Name: `NoChangingWallPaper`
+      - Type: `REG_DWORD`
+      - Data: `0x00000001 (1)`
+<img width="371" height="84" alt="image" src="https://github.com/user-attachments/assets/b70dd637-b386-46ba-bf72-c1c66445e03d" />
+
 
 For the domain password and account lockout policy exercises below, create or edit the selected policy at the domain level rather than linking it only to a child OU.
 
-<!-- Screenshot: Group Policy Management showing a newly created and linked GPO. -->
-<!-- Screenshot placeholder: ../images/tasks/create-link-gpo.png — Create and link a GPO. -->
 
 ### 6.2 Configure a domain password policy
 
